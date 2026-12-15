@@ -1,10 +1,12 @@
 import { NavLink } from "react-router-dom"
 import { useUI } from "../store/uiContext"
 import { useSelector } from "react-redux";
+import { useLogout } from "../hooks/useLogout";
 
 export const Sidebar = ({ showDesktop = true }) => {
     const { sidebarOpen, setSidebarOpen } = useUI();
     const {isAuthenticated} = useSelector((state) => state.user);
+    const logout = useLogout();
 
     const linkCls = (e) => `text-base md:text-lg font-semibold px-2 py-1 rounded-lg ${e.isActive ? "bg-zinc-100" : "bg-none"}`;
 
@@ -36,6 +38,18 @@ export const Sidebar = ({ showDesktop = true }) => {
                     <NavLink onClick={onNavigate} className={linkCls} to="/manage/sections">Manage Sections</NavLink>
                 </>}
             </div>
+            {/* Mobile drawer only; on desktop the Navbar shows Logout */}
+            {includeTopLinks && isAuthenticated && (
+                <div className="w-full p-2">
+                    <button
+                        type="button"
+                        onClick={logout}
+                        className="w-full text-left text-base font-semibold px-2 py-1 rounded-lg bg-red-400 text-black cursor-pointer"
+                    >
+                        Logout
+                    </button>
+                </div>
+            )}
         </nav>
     );
 

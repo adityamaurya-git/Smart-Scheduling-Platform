@@ -1,18 +1,12 @@
-import { Link, NavLink, useNavigate } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { useUI } from "../store/uiContext"
 import { useSelector } from "react-redux";
-import { api } from "../services/api";
+import { useLogout } from "../hooks/useLogout";
 
 export const Navbar = () => {
     const { setSidebarOpen } = useUI()
-    const navigate = useNavigate();
+    const logout = useLogout();
     const {isAuthenticated} = useSelector((state) => state.user);
-
-    const adminLogout = async () => {
-        await api.post('/auth/admin/logout');
-        navigate('/');
-        window.location.reload();
-    }
 
     const linkClass = (e) => `px-2 py-1 rounded-lg ${e.isActive ? "bg-zinc-200 text-black font-semibold" : "text-zinc-200"}`
 
@@ -40,11 +34,15 @@ export const Navbar = () => {
 
                 {/* Right: Profile + Hamburger */}
                 <div className="flex items-center gap-2">
-                    {isAuthenticated && <>
-                        {/* <NavLink to="/admin/profile" className=""> */}
-                            <div onClick={adminLogout} className="hidden sm:block w-9 h-9 rounded-full bg-red-400 cursor-pointer"></div>
-                        {/* </NavLink> */}
-                    </>}
+                    {isAuthenticated && (
+                        <button
+                            type="button"
+                            onClick={logout}
+                            className="hidden md:block px-3 py-1 rounded-lg bg-red-400 text-black font-semibold hover:bg-red-300 cursor-pointer"
+                        >
+                            Logout
+                        </button>
+                    )}
                     <button
                         type="button"
                         aria-label="Toggle menu"
