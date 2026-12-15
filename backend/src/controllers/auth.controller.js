@@ -57,7 +57,7 @@ const jwt = require('jsonwebtoken');
 
     const isPasswordValid = await bcrypt.compare(password , admin.password);
     if(!isPasswordValid){
-        res.status(400).json({
+        return res.status(400).json({
             message:"Invalid email or password"
         })
     }
@@ -84,7 +84,13 @@ const jwt = require('jsonwebtoken');
 }
 
  async function logoutAdmin(req , res){
-    res.clearCookie("token");
+    // Must match the options used when setting the cookie, or browsers ignore it
+    res.clearCookie("token",{
+        httpOnly:true,
+        secure:true,
+        sameSite:'none',
+        path:'/',
+    });
     res.status(200).json({
         message:"User Logged out successfully"
     })

@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 export const api = axios.create({
-    baseURL: 'https://smart-scheduling-platform.vercel.app/api',
+    // Same-origin path, forwarded to the backend by vercel.json (production)
+    // and vite.config.js (local dev) so the login cookie is first-party.
+    baseURL: '/api',
     withCredentials: true,
 });
 
