@@ -10,6 +10,7 @@ const subjectRoutes = require('./routes/subject.routes');
 const sectionRoutes = require('./routes/section.routes');
 const timetableRoutes = require('./routes/timetable.routes')
 const dashboardRoutes = require('./routes/dashboard.routes')
+const { requireDB } = require('./middlewares/db.middleware')
 // const path = require('path');
 
 app.use(express.json());
@@ -45,6 +46,8 @@ app.use(cors({
 app.get('/' , (req, res) =>{
     res.send("server started");
 })
+
+app.use('/api', requireDB);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/department', departmentRoutes);

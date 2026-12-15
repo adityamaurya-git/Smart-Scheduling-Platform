@@ -24,7 +24,7 @@ function LoginPage() {
             }
 
         } catch (err) {
-            setError(err?.response?.data?.message || 'Invalid credentials');
+            setError(err?.response?.data?.message || 'Server problem, please try again.');
         }
     };
 
